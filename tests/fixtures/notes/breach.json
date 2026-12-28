@@ -1,0 +1,7 @@
+{
+  "test": "npm test",
+  "start": "node index.js",
+  "login": "POST /api/session",
+  "people": { "ann": { "user": "ann", "pin": "1111" }, "ben": { "user": "ben", "pin": "2222" } },
+  "bodies": { "PUT /api/notes/:noteId": { "text": "hello" } }
+}

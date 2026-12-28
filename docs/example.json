@@ -1,0 +1,1097 @@
+{
+  "version": 1,
+  "project": "corner-shop",
+  "date": "2026-12-28T21:50:47.682Z",
+  "done": true,
+  "seconds": 54.9,
+  "tests": {
+    "command": "npm test",
+    "passed": true,
+    "names": [
+      "everybody can see the products",
+      "a wrong password does not sign you in",
+      "orders need a signed-in customer",
+      "customers see their own orders only",
+      "customers can open an order",
+      "customers can order a product",
+      "unknown products cannot be ordered",
+      "customers can cancel an order",
+      "nobody cancels the order of somebody else",
+      "customers can open an invoice",
+      "customers can change their address",
+      "an address cannot be empty",
+      "the welcome voucher gives credit",
+      "only managers see the customers",
+      "managers can change a price"
+    ]
+  },
+  "routes": [
+    {
+      "id": "GET /admin/customers",
+      "method": "GET",
+      "path": "/admin/customers",
+      "file": "src/routes/admin.ts",
+      "line": 8,
+      "guards": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "GET /admin/sales",
+      "method": "GET",
+      "path": "/admin/sales",
+      "file": "src/routes/admin.ts",
+      "line": 12,
+      "guards": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "PATCH /admin/products/:id",
+      "method": "PATCH",
+      "path": "/admin/products/:id",
+      "file": "src/routes/admin.ts",
+      "line": 16,
+      "guards": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DELETE /admin/customers/:id",
+      "method": "DELETE",
+      "path": "/admin/customers/:id",
+      "file": "src/routes/admin.ts",
+      "line": 25,
+      "guards": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "GET /invoices",
+      "method": "GET",
+      "path": "/invoices",
+      "file": "src/routes/invoices.ts",
+      "line": 7,
+      "guards": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "GET /invoices/:id",
+      "method": "GET",
+      "path": "/invoices/:id",
+      "file": "src/routes/invoices.ts",
+      "line": 12,
+      "guards": [
+        9
+      ]
+    },
+    {
+      "id": "GET /me",
+      "method": "GET",
+      "path": "/me",
+      "file": "src/routes/me.ts",
+      "line": 8,
+      "guards": [
+        10
+      ]
+    },
+    {
+      "id": "PATCH /me/address",
+      "method": "PATCH",
+      "path": "/me/address",
+      "file": "src/routes/me.ts",
+      "line": 13,
+      "guards": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "POST /me/voucher",
+      "method": "POST",
+      "path": "/me/voucher",
+      "file": "src/routes/me.ts",
+      "line": 21,
+      "guards": [
+        10,
+        13
+      ]
+    },
+    {
+      "id": "GET /orders",
+      "method": "GET",
+      "path": "/orders",
+      "file": "src/routes/orders.ts",
+      "line": 6,
+      "guards": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "GET /orders/:id",
+      "method": "GET",
+      "path": "/orders/:id",
+      "file": "src/routes/orders.ts",
+      "line": 10,
+      "guards": [
+        14,
+        16
+      ]
+    },
+    {
+      "id": "POST /orders",
+      "method": "POST",
+      "path": "/orders",
+      "file": "src/routes/orders.ts",
+      "line": 16,
+      "guards": [
+        14,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "DELETE /orders/:id",
+      "method": "DELETE",
+      "path": "/orders/:id",
+      "file": "src/routes/orders.ts",
+      "line": 26,
+      "guards": [
+        14,
+        19
+      ]
+    },
+    {
+      "id": "GET /products",
+      "method": "GET",
+      "path": "/products",
+      "file": "src/app.ts",
+      "line": 15,
+      "guards": []
+    },
+    {
+      "id": "POST /login",
+      "method": "POST",
+      "path": "/login",
+      "file": "src/app.ts",
+      "line": 16,
+      "guards": [
+        20,
+        21,
+        22
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "id": 1,
+      "kind": "login",
+      "name": "requireUser",
+      "code": "requireUser",
+      "file": "src/routes/admin.ts",
+      "line": 6,
+      "routes": [
+        "GET /admin/customers",
+        "GET /admin/sales",
+        "PATCH /admin/products/:id",
+        "DELETE /admin/customers/:id"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "only managers see the customers",
+          "managers can change a price"
+        ]
+      },
+      "attack": {
+        "result": "held",
+        "reason": "refused",
+        "before": {
+          "as": null,
+          "method": "GET",
+          "path": "/admin/customers",
+          "status": 401,
+          "reply": "{\n  \"error\": \"Please sign in\"\n}"
+        },
+        "after": {
+          "as": null,
+          "method": "GET",
+          "path": "/admin/customers",
+          "status": 403,
+          "reply": "{\n  \"error\": \"Not allowed\"\n}"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "kind": "role",
+      "name": "requireRole('manager')",
+      "code": "requireRole('manager')",
+      "file": "src/routes/admin.ts",
+      "line": 8,
+      "routes": [
+        "GET /admin/customers"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "only managers see the customers"
+        ]
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "sara",
+          "method": "GET",
+          "path": "/admin/customers",
+          "status": 403,
+          "reply": "{\n  \"error\": \"Not allowed\"\n}"
+        },
+        "after": {
+          "as": "sara",
+          "method": "GET",
+          "path": "/admin/customers",
+          "status": 200,
+          "reply": "[\n  {\n    \"id\": \"u1\",\n    \"name\": \"Sara\",\n    \"email\": \"sara@shop.test\",\n    \"address\": \"12 Palm Street\"\n  },\n  {\n    \"id\": \"u2\",\n    \"name\": \"Omar\",\n    \"email\": \"omar@shop.test\",\n    \"address\": \"4 Harbour Road\"\n  },\n  {\n    \"id\": \"u3\",\n    \"name\": \"Nora\",\n    \"email\": \"nora@shop.test\",\n    \"address\": \"1 Market Square\"\n  }\n]"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "kind": "role",
+      "name": "requireRole('manager')",
+      "code": "requireRole('manager')",
+      "file": "src/routes/admin.ts",
+      "line": 12,
+      "routes": [
+        "GET /admin/sales"
+      ],
+      "check": {
+        "result": "unseen",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "sara",
+          "method": "GET",
+          "path": "/admin/sales",
+          "status": 403,
+          "reply": "{\n  \"error\": \"Not allowed\"\n}"
+        },
+        "after": {
+          "as": "sara",
+          "method": "GET",
+          "path": "/admin/sales",
+          "status": 200,
+          "reply": "{\n  \"orders\": 3,\n  \"total\": 140\n}"
+        }
+      },
+      "test": {
+        "name": "GET /admin/sales is not for everybody",
+        "code": "test('GET /admin/sales is not for everybody', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'GET', '/admin/sales');\n  assert.equal(reply.status, 403);\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 4,
+      "kind": "role",
+      "name": "requireRole('manager')",
+      "code": "requireRole('manager')",
+      "file": "src/routes/admin.ts",
+      "line": 16,
+      "routes": [
+        "PATCH /admin/products/:id"
+      ],
+      "check": {
+        "result": "silent",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "sara",
+          "method": "PATCH",
+          "path": "/admin/products/p1",
+          "body": {
+            "price": 30
+          },
+          "status": 403,
+          "reply": "{\n  \"error\": \"Not allowed\"\n}"
+        },
+        "after": {
+          "as": "sara",
+          "method": "PATCH",
+          "path": "/admin/products/p1",
+          "body": {
+            "price": 30
+          },
+          "status": 200,
+          "reply": "{\n  \"id\": \"p1\",\n  \"name\": \"Desk lamp\",\n  \"price\": 30\n}"
+        }
+      },
+      "test": {
+        "name": "PATCH /admin/products/:id is not for everybody",
+        "code": "test('PATCH /admin/products/:id is not for everybody', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'PATCH', '/admin/products/p1', { price: 30 });\n  assert.equal(reply.status, 403);\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 5,
+      "kind": "input",
+      "name": "typeof price !== 'number' || price <= 0",
+      "code": "if (typeof price !== 'number' || price <= 0) return res.status(400).json({ error: 'A price above 0 is needed' });",
+      "file": "src/routes/admin.ts",
+      "line": 20,
+      "routes": [
+        "PATCH /admin/products/:id"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "managers can change a price"
+        ]
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "nora",
+          "method": "PATCH",
+          "path": "/admin/products/p1",
+          "body": {
+            "price": -1
+          },
+          "status": 400,
+          "reply": "{\n  \"error\": \"A price above 0 is needed\"\n}"
+        },
+        "after": {
+          "as": "nora",
+          "method": "PATCH",
+          "path": "/admin/products/p1",
+          "body": {
+            "price": -1
+          },
+          "status": 200,
+          "reply": "{\n  \"id\": \"p1\",\n  \"name\": \"Desk lamp\",\n  \"price\": -1\n}"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "kind": "role",
+      "name": "requireRole('manager')",
+      "code": "requireRole('manager')",
+      "file": "src/routes/admin.ts",
+      "line": 25,
+      "routes": [
+        "DELETE /admin/customers/:id"
+      ],
+      "check": {
+        "result": "unseen",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "sara",
+          "method": "DELETE",
+          "path": "/admin/customers/u1",
+          "status": 403,
+          "reply": "{\n  \"error\": \"Not allowed\"\n}"
+        },
+        "after": {
+          "as": "sara",
+          "method": "DELETE",
+          "path": "/admin/customers/u1",
+          "status": 200,
+          "reply": "{\n  \"removed\": \"Sara\"\n}"
+        }
+      },
+      "test": {
+        "name": "DELETE /admin/customers/:id is not for everybody",
+        "code": "test('DELETE /admin/customers/:id is not for everybody', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'DELETE', '/admin/customers/u1');\n  assert.equal(reply.status, 403);\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 7,
+      "kind": "login",
+      "name": "requireUser",
+      "code": "requireUser",
+      "file": "src/routes/invoices.ts",
+      "line": 7,
+      "routes": [
+        "GET /invoices"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "customers can open an invoice"
+        ]
+      },
+      "attack": {
+        "result": "held",
+        "reason": "crash",
+        "before": {
+          "as": null,
+          "method": "GET",
+          "path": "/invoices",
+          "status": 401,
+          "reply": "{\n  \"error\": \"Please sign in\"\n}"
+        },
+        "after": {
+          "as": null,
+          "method": "GET",
+          "path": "/invoices",
+          "status": 500,
+          "reply": "{\n  \"error\": \"Something went wrong\"\n}"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "kind": "owner",
+      "name": "i.userId === req.user!.id",
+      "code": "res.json(all.filter((i) => i.userId === req.user!.id));",
+      "file": "src/routes/invoices.ts",
+      "line": 8,
+      "routes": [
+        "GET /invoices"
+      ],
+      "check": {
+        "result": "silent",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "omar",
+          "method": "GET",
+          "path": "/invoices",
+          "status": 200,
+          "reply": "[\n  {\n    \"id\": \"i902\",\n    \"userId\": \"u2\",\n    \"orderId\": \"o102\",\n    \"address\": \"4 Harbour Road\",\n    \"total\": 28\n  }\n]"
+        },
+        "after": {
+          "as": "omar",
+          "method": "GET",
+          "path": "/invoices",
+          "status": 200,
+          "reply": "[\n  {\n    \"id\": \"i901\",\n    \"userId\": \"u1\",\n    \"orderId\": \"o101\",\n    \"address\": \"12 Palm Street\",\n    \"total\": 70\n  },\n  {\n    \"id\": \"i902\",\n    \"userId\": \"u2\",\n    \"orderId\": \"o102\",\n    \"address\": \"4 Harbour Road\",\n    \"total\": 28\n  }\n]"
+        },
+        "victim": "sara",
+        "leak": "i901"
+      },
+      "test": {
+        "name": "GET /invoices does not hand out what belongs to somebody else",
+        "code": "test('GET /invoices does not hand out what belongs to somebody else', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('omar', 'GET', '/invoices');\n  assert.equal(reply.status, 200);\n  assert.ok(!reply.text.includes('\"i901\"'), 'omar sees something of sara');\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 9,
+      "kind": "login",
+      "name": "requireUser",
+      "code": "requireUser",
+      "file": "src/routes/invoices.ts",
+      "line": 12,
+      "routes": [
+        "GET /invoices/:id"
+      ],
+      "check": {
+        "result": "silent",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": null,
+          "method": "GET",
+          "path": "/invoices/i901",
+          "status": 401,
+          "reply": "{\n  \"error\": \"Please sign in\"\n}"
+        },
+        "after": {
+          "as": null,
+          "method": "GET",
+          "path": "/invoices/i901",
+          "status": 200,
+          "reply": "{\n  \"id\": \"i901\",\n  \"userId\": \"u1\",\n  \"orderId\": \"o101\",\n  \"address\": \"12 Palm Street\",\n  \"total\": 70\n}"
+        }
+      },
+      "test": {
+        "name": "GET /invoices/:id needs a signed-in person",
+        "code": "test('GET /invoices/:id needs a signed-in person', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask(null, 'GET', '/invoices/i901');\n  assert.equal(reply.status, 401);\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 10,
+      "kind": "login",
+      "name": "requireUser",
+      "code": "requireUser",
+      "file": "src/routes/me.ts",
+      "line": 6,
+      "routes": [
+        "GET /me",
+        "PATCH /me/address",
+        "POST /me/voucher"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "customers can change their address",
+          "the welcome voucher gives credit"
+        ]
+      },
+      "attack": {
+        "result": "held",
+        "reason": "crash",
+        "before": {
+          "as": null,
+          "method": "GET",
+          "path": "/me",
+          "status": 401,
+          "reply": "{\n  \"error\": \"Please sign in\"\n}"
+        },
+        "after": {
+          "as": null,
+          "method": "GET",
+          "path": "/me",
+          "status": 500,
+          "reply": "{\n  \"error\": \"Something went wrong\"\n}"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "kind": "input",
+      "name": "typeof address !== 'string' || address.trim() === ''",
+      "code": "if (typeof address !== 'string' || address.trim() === '') return res.status(400).json({ error: 'An address is needed' });",
+      "file": "src/routes/me.ts",
+      "line": 15,
+      "routes": [
+        "PATCH /me/address"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "an address cannot be empty"
+        ]
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "sara",
+          "method": "PATCH",
+          "path": "/me/address",
+          "body": {
+            "address": -1
+          },
+          "status": 400,
+          "reply": "{\n  \"error\": \"An address is needed\"\n}"
+        },
+        "after": {
+          "as": "sara",
+          "method": "PATCH",
+          "path": "/me/address",
+          "body": {
+            "address": -1
+          },
+          "status": 200,
+          "reply": "{\n  \"address\": -1\n}"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "kind": "input",
+      "name": "address.length > 200",
+      "code": "if (address.length > 200) return res.status(400).json({ error: 'This address is too long' });",
+      "file": "src/routes/me.ts",
+      "line": 16,
+      "routes": [
+        "PATCH /me/address"
+      ],
+      "check": {
+        "result": "silent",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "sara",
+          "method": "PATCH",
+          "path": "/me/address",
+          "body": {
+            "address": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (5000 characters)"
+          },
+          "status": 400,
+          "reply": "{\n  \"error\": \"This address is too long\"\n}"
+        },
+        "after": {
+          "as": "sara",
+          "method": "PATCH",
+          "path": "/me/address",
+          "body": {
+            "address": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (5000 characters)"
+          },
+          "status": 200,
+          "reply": "{\n  \"address\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n…"
+        }
+      },
+      "test": {
+        "name": "PATCH /me/address refuses wrong values",
+        "code": "test('PATCH /me/address refuses wrong values', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'PATCH', '/me/address', { address: 'x'.repeat(5000) });\n  assert.equal(reply.status, 400);\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 13,
+      "kind": "limit",
+      "name": "atMost(5)",
+      "code": "atMost(5)",
+      "file": "src/routes/me.ts",
+      "line": 21,
+      "routes": [
+        "POST /me/voucher"
+      ],
+      "check": {
+        "result": "silent",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "sara",
+          "method": "POST",
+          "path": "/me/voucher",
+          "body": {
+            "code": "WELCOME10"
+          },
+          "times": 7,
+          "status": 429,
+          "reply": "{\n  \"error\": \"Too many attempts. Try again in a minute.\"\n}"
+        },
+        "after": {
+          "as": "sara",
+          "method": "POST",
+          "path": "/me/voucher",
+          "body": {
+            "code": "WELCOME10"
+          },
+          "times": 7,
+          "status": 200,
+          "reply": "{\n  \"credit\": 10\n}"
+        }
+      },
+      "test": {
+        "name": "POST /me/voucher stops repeated attempts",
+        "code": "test('POST /me/voucher stops repeated attempts', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'POST', '/me/voucher', { code: 'WELCOME10' }, 7);\n  assert.equal(reply.status, 429);\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 14,
+      "kind": "login",
+      "name": "requireUser",
+      "code": "requireUser",
+      "file": "src/app.ts",
+      "line": 18,
+      "routes": [
+        "GET /orders",
+        "GET /orders/:id",
+        "POST /orders",
+        "DELETE /orders/:id"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "orders need a signed-in customer",
+          "customers see their own orders only",
+          "customers can open an order",
+          "customers can order a product",
+          "customers can cancel an order",
+          "nobody cancels the order of somebody else"
+        ]
+      },
+      "attack": {
+        "result": "held",
+        "reason": "crash",
+        "before": {
+          "as": null,
+          "method": "GET",
+          "path": "/orders",
+          "status": 401,
+          "reply": "{\n  \"error\": \"Please sign in\"\n}"
+        },
+        "after": {
+          "as": null,
+          "method": "GET",
+          "path": "/orders",
+          "status": 500,
+          "reply": "{\n  \"error\": \"Something went wrong\"\n}"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "kind": "owner",
+      "name": "o.userId === req.user!.id",
+      "code": "res.json(all.filter((o) => o.userId === req.user!.id));",
+      "file": "src/routes/orders.ts",
+      "line": 7,
+      "routes": [
+        "GET /orders"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "customers see their own orders only"
+        ]
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "omar",
+          "method": "GET",
+          "path": "/orders",
+          "status": 200,
+          "reply": "[\n  {\n    \"id\": \"o102\",\n    \"userId\": \"u2\",\n    \"productId\": \"p2\",\n    \"quantity\": 1,\n    \"total\": 28\n  }\n]"
+        },
+        "after": {
+          "as": "omar",
+          "method": "GET",
+          "path": "/orders",
+          "status": 200,
+          "reply": "[\n  {\n    \"id\": \"o101\",\n    \"userId\": \"u1\",\n    \"productId\": \"p1\",\n    \"quantity\": 2,\n    \"total\": 70\n  },\n  {\n    \"id\": \"o102\",\n    \"userId\": \"u2\",\n    \"productId\": \"p2\",\n    \"quantity\": 1,\n    \"total\": 28\n  },\n  {\n    \"id\": \"o103\",\n    \"userId\": \"u1\",\n    \"productId\": \"p3\",\n    \"quantity\": 1,\n    \"total\": 42\n  }\n]"
+        },
+        "victim": "sara",
+        "leak": "o101"
+      }
+    },
+    {
+      "id": 16,
+      "kind": "owner",
+      "name": "order.userId !== req.user!.id",
+      "code": "if (!order || order.userId !== req.user!.id) return res.status(404).json({ error: 'No such order' });",
+      "file": "src/routes/orders.ts",
+      "line": 12,
+      "routes": [
+        "GET /orders/:id"
+      ],
+      "check": {
+        "result": "silent",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "omar",
+          "method": "GET",
+          "path": "/orders/o101",
+          "status": 404,
+          "reply": "{\n  \"error\": \"No such order\"\n}"
+        },
+        "after": {
+          "as": "omar",
+          "method": "GET",
+          "path": "/orders/o101",
+          "status": 200,
+          "reply": "{\n  \"id\": \"o101\",\n  \"userId\": \"u1\",\n  \"productId\": \"p1\",\n  \"quantity\": 2,\n  \"total\": 70\n}"
+        },
+        "victim": "sara"
+      },
+      "test": {
+        "name": "GET /orders/:id does not hand out what belongs to somebody else",
+        "code": "test('GET /orders/:id does not hand out what belongs to somebody else', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('omar', 'GET', '/orders/o101');\n  assert.equal(reply.status, 404);\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 17,
+      "kind": "input",
+      "name": "!product",
+      "code": "if (!product) return res.status(400).json({ error: 'No such product' });",
+      "file": "src/routes/orders.ts",
+      "line": 19,
+      "routes": [
+        "POST /orders"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "unknown products cannot be ordered"
+        ]
+      },
+      "attack": {
+        "result": "held",
+        "reason": "crash",
+        "before": {
+          "as": "sara",
+          "method": "POST",
+          "path": "/orders",
+          "body": {
+            "productId": -1,
+            "quantity": 3
+          },
+          "status": 400,
+          "reply": "{\n  \"error\": \"No such product\"\n}"
+        },
+        "after": {
+          "as": "sara",
+          "method": "POST",
+          "path": "/orders",
+          "body": {
+            "productId": -1,
+            "quantity": 3
+          },
+          "status": 500,
+          "reply": "{\n  \"error\": \"Something went wrong\"\n}"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "kind": "input",
+      "name": "!Number.isInteger(quantity) || quantity < 1",
+      "code": "if (!Number.isInteger(quantity) || quantity < 1) return res.status(400).json({ error: 'Quantity must be at least 1' });",
+      "file": "src/routes/orders.ts",
+      "line": 20,
+      "routes": [
+        "POST /orders"
+      ],
+      "check": {
+        "result": "silent",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "sara",
+          "method": "POST",
+          "path": "/orders",
+          "body": {
+            "productId": "p2",
+            "quantity": -1
+          },
+          "status": 400,
+          "reply": "{\n  \"error\": \"Quantity must be at least 1\"\n}"
+        },
+        "after": {
+          "as": "sara",
+          "method": "POST",
+          "path": "/orders",
+          "body": {
+            "productId": "p2",
+            "quantity": -1
+          },
+          "status": 201,
+          "reply": "{\n  \"id\": \"o104\",\n  \"userId\": \"u1\",\n  \"productId\": \"p2\",\n  \"quantity\": -1,\n  \"total\": -28\n}"
+        }
+      },
+      "test": {
+        "name": "POST /orders refuses wrong values",
+        "code": "test('POST /orders refuses wrong values', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'POST', '/orders', { productId: 'p2', quantity: -1 });\n  assert.equal(reply.status, 400);\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 19,
+      "kind": "owner",
+      "name": "all[at].userId !== req.user!.id",
+      "code": "if (all[at].userId !== req.user!.id) return res.status(403).json({ error: 'This is not your order' });",
+      "file": "src/routes/orders.ts",
+      "line": 29,
+      "routes": [
+        "DELETE /orders/:id"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "nobody cancels the order of somebody else"
+        ]
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": "omar",
+          "method": "DELETE",
+          "path": "/orders/o101",
+          "status": 403,
+          "reply": "{\n  \"error\": \"This is not your order\"\n}"
+        },
+        "after": {
+          "as": "omar",
+          "method": "DELETE",
+          "path": "/orders/o101",
+          "status": 200,
+          "reply": "{\n  \"cancelled\": \"o101\"\n}"
+        },
+        "victim": "sara"
+      }
+    },
+    {
+      "id": 20,
+      "kind": "limit",
+      "name": "atMost(8)",
+      "code": "atMost(8)",
+      "file": "src/app.ts",
+      "line": 16,
+      "routes": [
+        "POST /login"
+      ],
+      "check": {
+        "result": "silent",
+        "failed": []
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": null,
+          "method": "POST",
+          "path": "/login",
+          "body": {
+            "email": "sara@shop.test",
+            "password": "•••"
+          },
+          "times": 10,
+          "status": 429,
+          "reply": "{\n  \"error\": \"Too many attempts. Try again in a minute.\"\n}"
+        },
+        "after": {
+          "as": null,
+          "method": "POST",
+          "path": "/login",
+          "body": {
+            "email": "sara@shop.test",
+            "password": "•••"
+          },
+          "times": 10,
+          "status": 401,
+          "reply": "{\n  \"error\": \"Wrong email or password\"\n}"
+        }
+      },
+      "test": {
+        "name": "POST /login stops repeated attempts",
+        "code": "test('POST /login stops repeated attempts', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask(null, 'POST', '/login', { email: 'sara@shop.test', password: 'not-the-password' }, 10);\n  assert.equal(reply.status, 429);\n});",
+        "proven": true
+      }
+    },
+    {
+      "id": 21,
+      "kind": "login",
+      "name": "!user",
+      "code": "if (!user) return res.status(401).json({ error: 'Wrong email or password' });",
+      "file": "src/auth.ts",
+      "line": 11,
+      "routes": [
+        "POST /login"
+      ],
+      "check": {
+        "result": "silent",
+        "failed": []
+      },
+      "attack": {
+        "result": "held",
+        "reason": "crash",
+        "before": {
+          "as": null,
+          "method": "POST",
+          "path": "/login",
+          "body": {
+            "email": "nobody@example.test",
+            "password": "•••"
+          },
+          "status": 401,
+          "reply": "{\n  \"error\": \"Wrong email or password\"\n}"
+        },
+        "after": {
+          "as": null,
+          "method": "POST",
+          "path": "/login",
+          "body": {
+            "email": "nobody@example.test",
+            "password": "•••"
+          },
+          "status": 500,
+          "reply": "{\n  \"error\": \"Something went wrong\"\n}"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "kind": "login",
+      "name": "user.password !== req.body.password",
+      "code": "if (user.password !== req.body.password) return res.status(401).json({ error: 'Wrong email or password' });",
+      "file": "src/auth.ts",
+      "line": 12,
+      "routes": [
+        "POST /login"
+      ],
+      "check": {
+        "result": "rang",
+        "failed": [
+          "a wrong password does not sign you in"
+        ]
+      },
+      "attack": {
+        "result": "open",
+        "before": {
+          "as": null,
+          "method": "POST",
+          "path": "/login",
+          "body": {
+            "email": "sara@shop.test",
+            "password": "•••"
+          },
+          "status": 401,
+          "reply": "{\n  \"error\": \"Wrong email or password\"\n}"
+        },
+        "after": {
+          "as": null,
+          "method": "POST",
+          "path": "/login",
+          "body": {
+            "email": "sara@shop.test",
+            "password": "•••"
+          },
+          "status": 200,
+          "reply": "{\n  \"token\": \"•••\",\n  \"name\": \"Sara\"\n}"
+        },
+        "victim": "sara"
+      }
+    }
+  ],
+  "holes": [
+    {
+      "route": "GET /invoices/:id",
+      "file": "src/routes/invoices.ts",
+      "line": 12,
+      "attack": {
+        "result": "open",
+        "after": {
+          "as": "omar",
+          "method": "GET",
+          "path": "/invoices/i901",
+          "status": 200,
+          "reply": "{\n  \"id\": \"i901\",\n  \"userId\": \"u1\",\n  \"orderId\": \"o101\",\n  \"address\": \"12 Palm Street\",\n  \"total\": 70\n}"
+        },
+        "victim": "sara"
+      }
+    }
+  ],
+  "blind": [],
+  "file": {
+    "path": "tests/breach.test.mjs",
+    "text": "// Written by AE Breach. Each of these tests fails when the guard it is about goes missing.\n// Run them with: node --test\nimport assert from 'node:assert/strict';\nimport { spawn, spawnSync } from 'node:child_process';\nimport { readFileSync } from 'node:fs';\nimport { connect, createServer } from 'node:net';\nimport { test } from 'node:test';\n\ntest('GET /admin/sales is not for everybody', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'GET', '/admin/sales');\n  assert.equal(reply.status, 403);\n});\n\ntest('PATCH /admin/products/:id is not for everybody', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'PATCH', '/admin/products/p1', { price: 30 });\n  assert.equal(reply.status, 403);\n});\n\ntest('DELETE /admin/customers/:id is not for everybody', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'DELETE', '/admin/customers/u1');\n  assert.equal(reply.status, 403);\n});\n\ntest('GET /invoices does not hand out what belongs to somebody else', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('omar', 'GET', '/invoices');\n  assert.equal(reply.status, 200);\n  assert.ok(!reply.text.includes('\"i901\"'), 'omar sees something of sara');\n});\n\ntest('GET /invoices/:id needs a signed-in person', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask(null, 'GET', '/invoices/i901');\n  assert.equal(reply.status, 401);\n});\n\ntest('PATCH /me/address refuses wrong values', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'PATCH', '/me/address', { address: 'x'.repeat(5000) });\n  assert.equal(reply.status, 400);\n});\n\ntest('POST /me/voucher stops repeated attempts', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'POST', '/me/voucher', { code: 'WELCOME10' }, 7);\n  assert.equal(reply.status, 429);\n});\n\ntest('GET /orders/:id does not hand out what belongs to somebody else', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('omar', 'GET', '/orders/o101');\n  assert.equal(reply.status, 404);\n});\n\ntest('POST /orders refuses wrong values', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('sara', 'POST', '/orders', { productId: 'p2', quantity: -1 });\n  assert.equal(reply.status, 400);\n});\n\ntest('POST /login stops repeated attempts', async (t) => {\n  const app = await open(t);\n  const reply = await app.ask(null, 'POST', '/login', { email: 'sara@shop.test', password: 'not-the-password' }, 10);\n  assert.equal(reply.status, 429);\n});\n\ntest('GET /invoices/:id does not hand out what belongs to somebody else', { todo: 'this route is open right now' }, async (t) => {\n  const app = await open(t);\n  const reply = await app.ask('omar', 'GET', '/invoices/i901');\n  assert.ok([403, 404].includes(reply.status), `the app answered ${reply.status}`);\n});\n\nconst root = new URL('../', import.meta.url);\n\n/** Starts the app on a free port. People from breach.json sign in when they are needed. */\nasync function open(t) {\n  const config = JSON.parse(readFileSync(new URL('breach.json', root), 'utf8'));\n  const port = await new Promise((done) => { const s = createServer().listen(0, () => { const { port } = s.address(); s.close(() => done(port)); }); });\n  const win = process.platform === 'win32';\n  const app = spawn(config.start, { cwd: root, shell: true, detached: !win, windowsHide: true, stdio: 'ignore', env: { ...process.env, ...config.env, PORT: String(port) } });\n  t.after(async () => {\n    const gone = new Promise((done) => app.once('exit', done));\n    if (app.exitCode !== null) return;\n    if (win) spawnSync('taskkill', ['/pid', String(app.pid), '/T', '/F']); else process.kill(-app.pid, 'SIGKILL');\n    await gone;\n  });\n  const ready = () => new Promise((done) => { const s = connect({ port, host: 'localhost' }, () => { s.destroy(); done(true); }).on('error', () => done(false)); });\n  for (const end = Date.now() + 30_000; !(await ready());) {\n    if (Date.now() > end || app.exitCode !== null) throw new Error('The app did not start');\n    await new Promise((done) => setTimeout(done, 40));\n  }\n  const send = (method, path, body, headers = {}) => fetch(`http://localhost:${port}${path}`, { method, redirect: 'manual', headers: { ...(body !== undefined && { 'content-type': 'application/json' }), ...headers }, body: body === undefined ? undefined : JSON.stringify(body) });\n  const token = (v) => {\n    if (!v || typeof v !== 'object') return undefined;\n    for (const [k, x] of Object.entries(v)) if (typeof x === 'string' && /^(access_?token|token|jwt|id_?token|session_?token)$/i.test(k)) return x;\n    for (const x of Object.values(v)) { const found = token(x); if (found) return found; }\n  };\n  async function signIn(name) {\n    const [method, path] = config.login.split(' ');\n    const res = await send(method, path, config.people[name]);\n    const cookie = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');\n    const key = token(await res.json().catch(() => null));\n    return { ...(key && { authorization: `Bearer ${key}` }), ...(cookie && { cookie }) };\n  }\n  return {\n    async ask(as, method, path, body, times = 1) {\n      const headers = as ? await signIn(as) : {};\n      let res;\n      for (let i = 0; i < times; i++) { await res?.arrayBuffer(); res = await send(method, path, body, headers); }\n      return { status: res.status, text: await res.text() };\n    },\n  };\n}\n"
+  }
+}

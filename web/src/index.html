@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AE Breach</title>
+<meta name="description" content="Takes the guards out of a web app one at a time and checks whether the tests notice.">
+<meta name="author" content="Asem Ebrahim">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{hash}}'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f4b41a">
+<link rel="icon" href="{{mark}}" type="image/svg+xml">
+<style>/*css*/</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="app"></div>
+<noscript>This page needs JavaScript. The same results are in report.json.</noscript>
+<script type="application/json" id="report">null</script>
+<script>/*js*/</script>
+</body>
+</html>

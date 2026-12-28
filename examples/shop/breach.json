@@ -1,0 +1,10 @@
+{
+  "test": "npm test",
+  "start": "node src/server.ts",
+  "login": "POST /login",
+  "people": {
+    "sara": { "email": "sara@shop.test", "password": "sunflower-42" },
+    "omar": { "email": "omar@shop.test", "password": "blue-kettle-7" },
+    "nora": { "email": "nora@shop.test", "password": "paper-lantern-9" }
+  }
+}
